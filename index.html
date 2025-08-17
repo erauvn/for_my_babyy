@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>for my baby</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffe5cc;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    padding:10px;
+  }
+
+  .card {
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:18px;
+    box-shadow:0 10px 24px rgba(0,0,0,.18);
+    padding:28px 24px;
+    width:min(92vw,640px);
+    max-height:80vh;
+    overflow-y:auto;
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .55s ease, transform .55s ease;
+    display:none;
+    text-align:left;
+  }
+  .card.show { display:block; opacity:1; transform:translateY(0); }
+  .card.hide { opacity:0; transform:translateY(-14px); }
+
+  h2,h3 { margin:0 0 16px; }
+  button {
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:#ff914d;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin:6px 8px 0 0;
+    transition:transform .25s ease, background-color .25s ease;
+  }
+  button:hover { background:#ff7a2a; transform:scale(1.04); }
+  .center { text-align:center; }
+
+  .letter{ text-align:justify; line-height:1.65; }
+  .letter p{ margin:10px 0; }
+  .greeting{ font-weight:bold; color:#ff7b00; margin-bottom:14px; }
+
+  /* smooth scrollbar */
+  .card::-webkit-scrollbar { width:6px; }
+  .card::-webkit-scrollbar-thumb {
+    background:rgba(0,0,0,.2);
+    border-radius:3px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- start -->
+  <div id="start-card" class="card show" style="text-align:center;">
+    <h2>for my baby ♡´･ᴗ･`♡</h2>
+    <button id="openBtn">open my surprise</button>
+  </div>
+
+  <!-- letter -->
+  <div id="letter-card" class="card">
+    <div class="letter">
+      <p class="greeting">hi baby shai,</p>
+      <p>
+        i don’t even know how to start this pero gusto ko lang maging super honest sayo. these past 2 months na ts tayo, i realized na sobrang laki ng impact mo sakin. like kahit simple chats lang, or tawag, or kahit yung mga random moments natin, it makes me feel safe and happy in a way na hindi ko ma-explain. kahit ldr tayo, ramdam ko pa rin yung presence mo and that means so much to me.
+      </p>
+      <p>
+        alam mo baby, i’ve been thinking about this for a while. and now i just want to say it straight gusto na talaga kitang ligawan. not just for the sake na ligawan lang pero because i want to prove to you na seryoso ako. i don’t want you to ever doubt na baka magsawa ako or mabored. kasi the truth is, i love everything about you, yung softness mo, yung kulit mo minsan, yung way na you care for me. every detail about you is something na mahal ko.
+      </p>
+      <p>
+        kaya please never think na may chance na mabored ako sayo. kasi alam mo ba the more time i spend with you the more i realize na ikaw yung gusto kong piliin palagi. and kahit ldr tayo i’m willing to make the effort. gusto kong iparamdam sayo na kahit malayo tayo hindi hadlang yun. i’ll be here consistent, patient, and faithful to you.
+      </p>
+      <p>
+        so baby, if you’ll allow me, i want to start courting you officially. gusto kong ipakita na hindi lang ito salita pero actions din. i’ll do my best everyday to make you feel loved, secured, and appreciated. kasi ikaw si shai, ikaw yung baby ko and i don’t want to lose the chance to show you how much i love you.
+      </p>
+      <p>
+        no matter how hard things get, no matter how busy, no matter the distance, i’ll always choose you. always.
+      </p>
+    </div>
+    <div class="center">
+      <button id="nextBtn">next</button>
+    </div>
+  </div>
+
+  <!-- court -->
+  <div id="court-card" class="card" style="text-align:center;">
+    <h3>may i court you? (*´˘`*)♡</h3>
+    <button id="yesBtn">yes</button>
+    <button id="noBtn">no</button>
+  </div>
+
+  <!-- response -->
+  <div id="response-card" class="card" style="text-align:center;">
+    <h3>yay, thank you baby! ╥﹏╥</h3>
+  </div>
+
+  <script>
+    function switchCard(hideEl, showEl){
+      hideEl.classList.remove('show');
+      hideEl.classList.add('hide');
+      setTimeout(()=>{
+        hideEl.style.display='none';
+        hideEl.classList.remove('hide');
+        showEl.style.display='block';
+        setTimeout(()=>showEl.classList.add('show'),30);
+      },550);
+    }
+
+    const startCard = document.getElementById('start-card');
+    const letterCard = document.getElementById('letter-card');
+    const courtCard = document.getElementById('court-card');
+    const responseCard = document.getElementById('response-card');
+
+    const openBtn = document.getElementById('openBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    openBtn.addEventListener('click', ()=>switchCard(startCard, letterCard));
+    nextBtn.addEventListener('click', ()=>switchCard(letterCard, courtCard));
+    yesBtn.addEventListener('click', ()=>switchCard(courtCard, responseCard));
+
+    noBtn.addEventListener('click', ()=>{
+      const current = parseFloat(getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (current + 3) + 'px';
+      yesBtn.style.transform = 'scale(1.08)';
+      setTimeout(()=>{ yesBtn.style.transform='scale(1)'; },180);
+    });
+  </script>
+</body>
+</html>
